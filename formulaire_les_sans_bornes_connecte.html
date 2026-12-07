@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Les Sans Bornes se dévoilent — Formulaire Portrait</title>
+    <style>
+        :root {
+            --primary: #e65100;
+            --primary-dark: #bf360c;
+            --secondary: #1e293b;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #334155;
+            --text-muted: #64748b;
+            --border: #cbd5e1;
+            --focus: rgba(230, 81, 0, 0.2);
+            --success: #16a34a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 760px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--secondary) 0%, #0f172a 100%);
+            color: white;
+            padding: 2.5rem 2rem;
+            border-radius: 16px 16px 0 0;
+            border-bottom: 5px solid var(--primary);
+            text-align: center;
+        }
+
+        header .badge {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 0.3rem 0.8rem;
+            border-radius: 999px;
+            margin-bottom: 1rem;
+        }
+
+        header h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.02em;
+        }
+
+        header p {
+            color: #cbd5e1;
+            font-size: 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .progress-container {
+            background-color: #e2e8f0;
+            height: 6px;
+            width: 100%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .progress-bar {
+            background-color: var(--primary);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        form {
+            background-color: var(--card);
+            padding: 2rem;
+            border-radius: 0 0 16px 16px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+        }
+
+        .section {
+            margin-bottom: 2.5rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .section:last-of-type {
+            border-bottom: none;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0;
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .section-number {
+            background-color: #ffedd5;
+            color: var(--primary-dark);
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.875rem;
+            font-weight: 800;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.25rem;
+        }
+
+        @media (max-width: 600px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+            form {
+                padding: 1.5rem;
+            }
+        }
+
+        .form-group {
+            margin-bottom: 1.4rem;
+        }
+
+        label.question-label {
+            display: block;
+            font-weight: 600;
+            color: var(--secondary);
+            margin-bottom: 0.35rem;
+            font-size: 0.95rem;
+        }
+
+        .required {
+            color: var(--primary);
+            margin-left: 0.2rem;
+        }
+
+        .helper-text {
+            display: block;
+            font-size: 0.825rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+
+        input[type="text"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 0.75rem 0.9rem;
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            color: var(--secondary);
+            background-color: #fff;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input[type="text"]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px var(--focus);
+        }
+
+        textarea {
+            min-height: 95px;
+            resize: vertical;
+        }
+
+        .options-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            margin-top: 0.4rem;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.65rem;
+            padding: 0.65rem 0.85rem;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.15s, border-color 0.15s;
+        }
+
+        .option-item:hover {
+            background-color: #f8fafc;
+            border-color: #cbd5e1;
+        }
+
+        .option-item input {
+            margin-top: 0.22rem;
+            accent-color: var(--primary);
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+
+        .option-item span {
+            font-size: 0.925rem;
+            color: var(--text);
+        }
+
+        .file-upload-box {
+            border: 2px dashed var(--border);
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            background-color: #f8fafc;
+            cursor: pointer;
+            transition: border-color 0.2s, background-color 0.2s;
+        }
+
+        .file-upload-box:hover {
+            border-color: var(--primary);
+            background-color: #fff7ed;
+        }
+
+        .file-upload-box input[type="file"] {
+            display: none;
+        }
+
+        .file-upload-label {
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .file-upload-btn {
+            background-color: white;
+            border: 1px solid var(--border);
+            padding: 0.45rem 1rem;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            color: var(--secondary);
+            margin-top: 0.4rem;
+        }
+
+        #photo-preview {
+            max-width: 220px;
+            max-height: 220px;
+            border-radius: 10px;
+            margin-top: 1rem;
+            display: none;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            object-fit: cover;
+        }
+
+        .consent-box {
+            background-color: #fff7ed;
+            border: 1.5px solid #fed7aa;
+            border-radius: 10px;
+            padding: 1rem;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        button[type="submit"] {
+            flex: 1;
+            min-width: 220px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 1rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        button[type="submit"]:hover {
+            background-color: var(--primary-dark);
+        }
+
+        button[type="submit"]:disabled {
+            background-color: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        button.btn-secondary {
+            background-color: #f1f5f9;
+            color: var(--secondary);
+            border: 1.5px solid var(--border);
+            padding: 1rem 1.25rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        button.btn-secondary:hover {
+            background-color: #e2e8f0;
+        }
+
+        .status-banner {
+            display: none;
+            margin-top: 1.5rem;
+            padding: 1.2rem;
+            border-radius: 10px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .status-success {
+            background-color: #dcfce7;
+            color: #166534;
+            border: 1.5px solid #86efac;
+        }
+
+        .status-error {
+            background-color: #fee2e2;
+            color: #991b1b;
+            border: 1.5px solid #fca5a5;
+        }
+    </style>
+</head>
+<body>
+
+<div class="progress-container">
+    <div class="progress-bar" id="progressBar"></div>
+</div>
+
+<div class="container">
+    <header>
+        <span class="badge">Club de Course à Pied</span>
+        <h1>Les Sans Bornes se dévoilent</h1>
+        <p>Parce qu’un club, ce sont avant tout des visages, des foulées et des histoires ! Remplis ce questionnaire pour enregistrer ton portrait directement dans les archives du club.</p>
+    </header>
+
+    <form id="portraitForm">
+        <!-- SECTION 1 -->
+        <div class="section">
+            <h2 class="section-title"><span class="section-number">1</span> Identité & Parcours au club</h2>
+
+            <div class="grid-2">
+                <div class="form-group">
+                    <label class="question-label" for="prenom">1. Prénom <span class="required">*</span></label>
+                    <input type="text" id="prenom" name="prenom" required placeholder="Ex. Camille">
+                </div>
+                <div class="form-group">
+                    <label class="question-label" for="nom">2. Nom <span class="required">*</span></label>
+                    <input type="text" id="nom" name="nom" required placeholder="Ex. Dupont">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="question-label">3. Quel est ton rôle / statut au sein du club ? <span class="required">*</span></label>
+                <span class="helper-text">Plusieurs choix possibles si tu cumules les casquettes !</span>
+                <div class="options-group">
+                    <label class="option-item"><input type="checkbox" name="roles" value="Président(e) / Membre du bureau"> <span>Président(e) / Membre du bureau</span></label>
+                    <label class="option-item"><input type="checkbox" name="roles" value="Coach"> <span>Coach</span></label>
+                    <label class="option-item"><input type="checkbox" name="roles" value="Bénévole"> <span>Bénévole</span></label>
+                    <label class="option-item"><input type="checkbox" name="roles" value="Nouvel(le) adhérent(e)"> <span>Nouvel(le) adhérent(e)</span></label>
+                    <label class="option-item"><input type="checkbox" name="roles" value="Adhérent(e) confirmé(e)"> <span>Adhérent(e) confirmé(e)</span></label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="question-label" for="anciennete">4. Depuis combien de temps fais-tu partie des Sans Bornes ? <span class="required">*</span></label>
+                <select id="anciennete" name="anciennete" required>
+                    <option value="" disabled selected>-- Sélectionne ton ancienneté --</option>
+                    <option value="Moins d’1 an (tout frais !)">Moins d’1 an (tout frais !)</option>
+                    <option value="1 à 2 ans">1 à 2 ans</option>
+                    <option value="3 à 5 ans">3 à 5 ans</option>
+                    <option value="Plus de 5 ans (les murs du club !)">Plus de 5 ans (les murs du club !)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label class="question-label" for="decouverte">5. Comment as-tu découvert Les Sans Bornes ?</label>
+                <span class="helper-text">Bouche-à-oreille, réseaux sociaux, croisé lors d'une course, forum des associations…</span>
+                <textarea id="decouverte" name="decouverte" placeholder="Raconte-nous ta rencontre avec le club..."></textarea>
+            </div>
+        </div>
+
+        <!-- SECTION 2 -->
+        <div class="section">
+            <h2 class="section-title"><span class="section-number">2</span> Ton profil de coureur(se)</h2>
+
+            <div class="form-group">
+                <label class="question-label">6. Tu es plutôt… <span class="required">*</span></label>
+                <div class="options-group">
+                    <label class="option-item"><input type="radio" name="routeTrail" value="100 % Route" required> <span>100 % Route (le bitume, la vitesse, les chronos)</span></label>
+                    <label class="option-item"><input type="radio" name="routeTrail" value="100 % Trail"> <span>100 % Trail (la boue, le dénivelé, la nature)</span></label>
+                    <label class="option-item"><input type="radio" name="routeTrail" value="Mixte (Route & Trail)"> <span>Mixte (un peu des deux selon l’humeur !)</span></label>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="form-group">
+                    <label class="question-label" for="qualite">7. Ta principale qualité de coureur(se) ?</label>
+                    <span class="helper-text">Ex. : endurance, mental, bonne humeur…</span>
+                    <input type="text" id="qualite" name="qualite" placeholder="Ta force sur le terrain">
+                </div>
+                <div class="form-group">
+                    <label class="question-label" for="defaut">8. Ton petit défaut de coureur(se) ?</label>
+                    <span class="helper-text">Ex. : départ trop rapide, allergie au fractionné…</span>
+                    <input type="text" id="defaut" name="defaut" placeholder="Ton péché mignon">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="question-label" for="ravito">9. Ton ravitaillement préféré (pendant ou après l’effort) ?</label>
+                <span class="helper-text">TUC, oranges, saucisson, gel énergétique, bière de récupération…</span>
+                <input type="text" id="ravito" name="ravito" placeholder="Ce qui te fait tenir jusqu'à l'arrivée">
+            </div>
+
+            <div class="form-group">
+                <label class="question-label">10. Combien as-tu de paires de chaussures de running dans ton placard ?</label>
+                <div class="options-group">
+                    <label class="option-item"><input type="radio" name="chaussures" value="1 seule paire (minimaliste)"> <span>1 seule paire (minimaliste)</span></label>
+                    <label class="option-item"><input type="radio" name="chaussures" value="2 à 3 paires (le roulement classique)"> <span>2 à 3 paires (le roulement classique)</span></label>
+                    <label class="option-item"><input type="radio" name="chaussures" value="4 à 6 paires (ça commence à prendre de la place)"> <span>4 à 6 paires (ça commence à prendre de la place)</span></label>
+                    <label class="option-item"><input type="radio" name="chaussures" value="Plus de 6 paires (c'est une passion !)"> <span>Plus de 6 paires (no comment, c’est une passion !)</span></label>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 3 -->
+        <div class="section">
+            <h2 class="section-title"><span class="section-number">3</span> Souvenirs, Objectifs & Anecdotes</h2>
+
+            <div class="form-group">
+                <label class="question-label" for="course">11. Quelle est la course qui t’a le plus marqué(e) et pourquoi ?</label>
+                <textarea id="course" name="course" placeholder="Ton premier 10 km, un marathon mythique, un ultra sous la pluie..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label class="question-label" for="souvenir">12. Quel est ton meilleur souvenir avec Les Sans Bornes ?</label>
+                <textarea id="souvenir" name="souvenir" placeholder="Une sortie club, un week-end course, un fou rire..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label class="question-label" for="objectif">13. Quel est ton prochain objectif sportif ?</label>
+                <span class="helper-text">Une distance, un chrono, une course spécifique ou simplement le plaisir de courir !</span>
+                <input type="text" id="objectif" name="objectif" placeholder="Ton défi à venir">
+            </div>
+
+            <div class="form-group">
+                <label class="question-label" for="phraseProches">14. Quelle est la phrase que tes proches te répètent tout le temps sur la course à pied ?</label>
+                <span class="helper-text">Ex. : « Mais pourquoi tu cours autant ? », « Tu vas encore t’abîmer les genoux ! »…</span>
+                <input type="text" id="phraseProches" name="phraseProches" placeholder="« ... »">
+            </div>
+
+            <div class="form-group">
+                <label class="question-label" for="anecdote">15. Raconte-nous une anecdote amusante vécue en course ou à l'entraînement :</label>
+                <textarea id="anecdote" name="anecdote" placeholder="Erreur de parcours, lacet défait, déguisement..."></textarea>
+            </div>
+        </div>
+
+        <!-- SECTION 4 -->
+        <div class="section">
+            <h2 class="section-title"><span class="section-number">4</span> Le mot de la fin</h2>
+
+            <div class="form-group">
+                <label class="question-label" for="troisMots">16. Décris « Les Sans Bornes » en 3 mots : <span class="required">*</span></label>
+                <input type="text" id="troisMots" name="troisMots" required placeholder="Ex. Convivialité, dépassement, partage">
+            </div>
+
+            <div class="form-group">
+                <label class="question-label" for="message">17. Un petit mot ou un message pour les autres adhérents du club ?</label>
+                <textarea id="message" name="message" placeholder="Un encouragement, une dédicace..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label class="question-label">18. Ta plus belle photo de course (ou à l’entraînement) :</label>
+                <span class="helper-text">La photo sera automatiquement insérée dans ton portrait Google Docs ! (JPG, PNG, max 5 Mo)</span>
+                <div class="file-upload-box" onclick="document.getElementById('photoInput').click()">
+                    <input type="file" id="photoInput" accept="image/*">
+                    <div class="file-upload-label">
+                        <span>📸 Glisse ta photo ici ou clique pour parcourir</span>
+                        <span class="file-upload-btn" id="fileNameDisplay">Choisir une image</span>
+                        <img id="photo-preview" alt="Aperçu de la photo">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group consent-box">
+                <label class="question-label">19. Autorisation de publication <span class="required">*</span></label>
+                <label class="option-item" style="border:none; background:transparent; padding:0.25rem 0;">
+                    <input type="checkbox" id="consentement" name="consentement" value="Oui" required>
+                    <span>J’autorise le club <strong>Les Sans Bornes</strong> à publier mon portrait ainsi que ma photo sur ses supports de communication (site web, réseaux sociaux, newsletter interne).</span>
+                </label>
+            </div>
+        </div>
+
+        <div class="actions">
+            <button type="submit" id="submitBtn">Envoyer mon portrait 🏃‍♂️</button>
+            <button type="button" class="btn-secondary" id="resetBtn">Effacer</button>
+        </div>
+
+        <div id="statusBanner" class="status-banner"></div>
+    </form>
+</div>
+
+<script>
+    // ⚠️ REMPLACE CETTE URL PAR L'URL DE TON APPLICATION WEB GOOGLE APPS SCRIPT :
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxk8e4L4uGIdDbnbOFyHfC8b_x3DPWgkWhz-DZ8Wym94HWNTrQm6GL7ySNZJ7b1mYI/exec";
+
+    const form = document.getElementById('portraitForm');
+    const progressBar = document.getElementById('progressBar');
+    const photoInput = document.getElementById('photoInput');
+    const photoPreview = document.getElementById('photo-preview');
+    const fileNameDisplay = document.getElementById('fileNameDisplay');
+    const submitBtn = document.getElementById('submitBtn');
+    const statusBanner = document.getElementById('statusBanner');
+
+    let photoBase64 = "";
+    let photoMimeType = "";
+    let photoName = "";
+
+    photoInput.addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            if (file.size > 5 * 1024 * 1024) {
+                alert("L'image est trop lourde (maximum 5 Mo). Merci de choisir une photo plus légère.");
+                photoInput.value = "";
+                return;
+            }
+            photoName = file.name;
+            photoMimeType = file.type;
+            fileNameDisplay.textContent = "Fichier : " + file.name;
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                photoPreview.src = event.target.result;
+                photoPreview.style.display = 'block';
+                photoBase64 = event.target.result.split(',')[1];
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+
+    function updateProgress() {
+        const requiredFields = ['prenom', 'nom', 'anciennete', 'troisMots', 'consentement'];
+        let filled = 0;
+        requiredFields.forEach(id => {
+            const el = document.getElementById(id);
+            if (el.type === 'checkbox' ? el.checked : el.value.trim() !== '') filled++;
+        });
+        if (document.querySelectorAll('input[name="roles"]:checked').length > 0) filled++;
+        if (document.querySelector('input[name="routeTrail"]:checked')) filled++;
+        progressBar.style.width = Math.round((filled / 7) * 100) + '%';
+    }
+
+    form.addEventListener('input', updateProgress);
+    form.addEventListener('change', updateProgress);
+
+    form.addEventListener('submit', async function(e) {
+        e.preventDefault();
+
+        if (SCRIPT_URL === "COLLE_ICI_TON_URL_GOOGLE_APPS_SCRIPT") {
+            alert("Configuration manquante : remplace SCRIPT_URL dans le code HTML par l'URL de ton Google Apps Script.");
+            return;
+        }
+
+        const roles = Array.from(document.querySelectorAll('input[name="roles"]:checked')).map(cb => cb.value);
+        if (roles.length === 0) {
+            alert("Merci de sélectionner au moins un rôle / statut au sein du club (Question 3).");
+            return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Envoi en cours vers le Google Doc... ⏳";
+        statusBanner.style.display = "none";
+
+        const payload = {
+            prenom: document.getElementById('prenom').value.trim(),
+            nom: document.getElementById('nom').value.trim(),
+            roles: roles.join(', '),
+            anciennete: document.getElementById('anciennete').value,
+            decouverte: document.getElementById('decouverte').value.trim(),
+            routeTrail: document.querySelector('input[name="routeTrail"]:checked')?.value || "",
+            qualite: document.getElementById('qualite').value.trim(),
+            defaut: document.getElementById('defaut').value.trim(),
+            ravito: document.getElementById('ravito').value.trim(),
+            chaussures: document.querySelector('input[name="chaussures"]:checked')?.value || "",
+            course: document.getElementById('course').value.trim(),
+            souvenir: document.getElementById('souvenir').value.trim(),
+            objectif: document.getElementById('objectif').value.trim(),
+            phraseProches: document.getElementById('phraseProches').value.trim(),
+            anecdote: document.getElementById('anecdote').value.trim(),
+            troisMots: document.getElementById('troisMots').value.trim(),
+            message: document.getElementById('message').value.trim(),
+            consentement: "Oui — Autorisation accordée",
+            photoBase64: photoBase64,
+            photoMimeType: photoMimeType,
+            photoName: photoName
+        };
+
+        try {
+            const response = await fetch(SCRIPT_URL, {
+                method: "POST",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify(payload)
+            });
+
+            const result = await response.json();
+
+            if (result.status === "success") {
+                statusBanner.className = "status-banner status-success";
+                statusBanner.textContent = "✅ Merci " + payload.prenom + " ! Ton portrait a bien été enregistré dans le Google Doc du club.";
+                statusBanner.style.display = "block";
+                form.reset();
+                photoPreview.style.display = 'none';
+                fileNameDisplay.textContent = "Choisir une image";
+                photoBase64 = "";
+                updateProgress();
+            } else {
+                throw new Error(result.message || "Erreur inconnue");
+            }
+        } catch (err) {
+            statusBanner.className = "status-banner status-error";
+            statusBanner.textContent = "❌ Erreur lors de l'envoi : " + err.message;
+            statusBanner.style.display = "block";
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Envoyer mon portrait 🏃‍♂️";
+        }
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', function() {
+        if (confirm("Veux-tu vraiment effacer toutes tes réponses ?")) {
+            form.reset();
+            photoPreview.style.display = 'none';
+            fileNameDisplay.textContent = "Choisir une image";
+            photoBase64 = "";
+            updateProgress();
+        }
+    });
+</script>
+
+</body>
+</html>
